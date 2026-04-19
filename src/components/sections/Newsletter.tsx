@@ -1,6 +1,7 @@
+"use client";
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Button } from "../ui/Button";
+import { Button } from "@/src/components/ui/Button";
 
 export function Newsletter() {
   const [isFocused, setIsFocused] = useState(false);

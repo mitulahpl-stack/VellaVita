@@ -1,5 +1,6 @@
+"use client";
 import { motion } from "framer-motion";
-import { Button } from "../ui/Button";
+import { Button } from "@/src/components/ui/Button";
 
 export function QuizBanner() {
   return (

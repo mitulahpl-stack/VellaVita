@@ -140,7 +140,7 @@ export const reviews = [
     name: "Elena M.",
     location: "London",
     rating: 5,
-    quote: "I've collected many niche perfumes, but Vellavita's blends are unmatched. Velvet Rose is my signature scent.",
+    quote: "I've collected many niche perfumes, but ZYOVEL Perfumes's blends are unmatched. Velvet Rose is my signature scent.",
     product: "Velvet Rose & Peony"
   },
   {

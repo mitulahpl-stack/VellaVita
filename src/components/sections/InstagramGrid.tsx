@@ -1,7 +1,8 @@
+"use client";
 import { motion } from "framer-motion";
 import { Instagram } from "lucide-react";
-import { Button } from "../ui/Button";
-import { instagramImages } from "../../lib/mockData";
+import { Button } from "@/src/components/ui/Button";
+import { instagramImages } from "@/src/lib/mockData";
 
 export function InstagramGrid() {
   return (
@@ -14,7 +15,7 @@ export function InstagramGrid() {
           className="text-center mb-16"
         >
           <h2 className="font-serif text-4xl text-charcoal mb-4">
-            As Seen On <span className="italic">#VellavitaFragrances</span>
+            As Seen On <span className="italic">#ZYOVEL PerfumesFragrances</span>
           </h2>
         </motion.div>
 
@@ -39,7 +40,7 @@ export function InstagramGrid() {
               <div className="absolute inset-0 bg-charcoal/40 opacity-0 transition-opacity duration-300 group-hover:opacity-100 flex items-center justify-center">
                 <div className="flex flex-col items-center text-white transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0">
                   <Instagram className="h-8 w-8 mb-2" />
-                  <span className="font-sans text-xs uppercase tracking-widest">@VellavitaFragrances</span>
+                  <span className="font-sans text-xs uppercase tracking-widest">@ZYOVEL PerfumesFragrances</span>
                 </div>
               </div>
             </motion.a>
@@ -48,7 +49,7 @@ export function InstagramGrid() {
 
         <div className="text-center">
           <Button variant="outline" className="border-charcoal text-charcoal hover:bg-charcoal hover:text-white rounded-none uppercase tracking-widest text-xs py-6 px-10">
-            Follow Us @VellavitaFragrances
+            Follow Us @ZYOVEL PerfumesFragrances
           </Button>
         </div>
       </div>

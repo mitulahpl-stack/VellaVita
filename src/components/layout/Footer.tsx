@@ -7,7 +7,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           {/* Brand */}
           <div className="flex flex-col gap-6">
-            <span className="font-serif text-4xl italic text-charcoal">Vellavita</span>
+            <span className="font-serif text-4xl italic text-charcoal">ZYOVEL Perfumes</span>
             <p className="font-sans text-sm text-charcoal/70 leading-relaxed">
               Luxury fine fragrances rooted in ancient perfumery and powered by modern olfaction.
             </p>
@@ -49,7 +49,7 @@ export function Footer() {
 
         <div className="flex flex-col md:flex-row items-center justify-between pt-8 border-t border-charcoal/10 gap-4">
           <p className="font-sans text-xs text-charcoal/60">
-            &copy; {new Date().getFullYear()} Vellavita Fragrances. All rights reserved.
+            &copy; {new Date().getFullYear()} ZYOVEL Perfumes Fragrances. All rights reserved.
           </p>
           <div className="flex items-center gap-2 font-sans text-xs text-charcoal/60">
             Made with Love in India <span className="text-sage">✨</span>
