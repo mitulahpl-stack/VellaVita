@@ -1,21 +1,25 @@
+"use client";
 import { useState } from "react";
-import { Heart, Star } from "lucide-react";
+import { Heart, Star, ShoppingBag, AlertCircle } from "lucide-react";
 import { Badge } from "./Badge";
 import { Button } from "./Button";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
-import { useCart } from "../../context/CartContext";
+import Link from "next/link";
+import { useCart } from "@/src/context/CartContext";
 
 interface ProductCardProps {
   product: {
-    id: string;
+    id?: string;
+    _id?: string;
     name: string;
     price: number;
     originalPrice?: number;
     rating: number;
     reviews: number;
-    image: string;
+    media?: { url: string; type: 'image' | 'video' }[];
     badge?: string;
+    isSoldOut?: boolean;
+    [key: string]: any; // for legacy fields
   };
 }
 
@@ -23,6 +27,9 @@ export function ProductCard({ product }: ProductCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [isWishlisted, setIsWishlisted] = useState(false);
   const { addToCart } = useCart();
+  const productId = product._id || product.id || "";
+  const firstMediaImage = product.media?.find(m => m.type === 'image')?.url;
+  const imageUrl = firstMediaImage || (product.images && product.images.length > 0 ? product.images[0] : (product.image || ""));
 
   return (
     <div 
@@ -30,14 +37,19 @@ export function ProductCard({ product }: ProductCardProps) {
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <Link to={`/product/${product.id}`} className="relative aspect-[4/5] overflow-hidden rounded-xl bg-warm-white block">
-        {product.badge && (
-          <div className="absolute left-3 top-3 z-10">
+      <Link href={`/product/${productId}`} className="relative aspect-[4/5] overflow-hidden rounded-xl bg-warm-white block">
+        {/* Badge or Sold Out Label */}
+        <div className="absolute left-3 top-3 z-10 flex flex-col gap-2">
+          {product.isSoldOut ? (
+            <Badge variant="outline" className="bg-white/80 backdrop-blur-sm border-terracotta text-terracotta px-3 py-1 text-[10px] font-bold">
+              Sold Out
+            </Badge>
+          ) : product.badge && (
             <Badge variant={product.badge === "New" ? "secondary" : "default"}>
               {product.badge}
             </Badge>
-          </div>
-        )}
+          )}
+        </div>
         
         <button 
           onClick={(e) => {
@@ -48,24 +60,34 @@ export function ProductCard({ product }: ProductCardProps) {
         >
           <Heart className={`h-4 w-4 ${isWishlisted ? 'fill-terracotta text-terracotta' : 'text-charcoal'}`} />
         </button>
-
+  
         <img
-          src={product.image}
+          src={imageUrl}
           alt={product.name}
-          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          className={`h-full w-full object-cover transition-all duration-700 group-hover:scale-105 ${product.isSoldOut ? 'grayscale opacity-60' : ''}`}
           loading="lazy"
         />
 
+        {/* Action Overlay */}
         <div className={`absolute bottom-0 left-0 w-full p-4 transition-transform duration-300 ${isHovered ? 'translate-y-0' : 'translate-y-full'}`}>
-          <Button 
-            className="w-full bg-charcoal text-white hover:bg-charcoal/90"
-            onClick={(e) => {
-              e.preventDefault();
-              addToCart(product.id);
-            }}
-          >
-            Add to Cart
-          </Button>
+          {product.isSoldOut ? (
+            <Button 
+              disabled
+              className="w-full bg-charcoal/40 text-white cursor-not-allowed flex items-center justify-center gap-2"
+            >
+              <AlertCircle className="h-4 w-4" /> Out of Stock
+            </Button>
+          ) : (
+            <Button 
+              className="w-full bg-charcoal text-white hover:bg-sage transition-colors flex items-center justify-center gap-2 group/btn"
+              onClick={(e) => {
+                e.preventDefault();
+                addToCart(productId);
+              }}
+            >
+              <ShoppingBag className="h-4 w-4 transition-transform group-hover/btn:scale-110" /> Add to Cart
+            </Button>
+          )}
         </div>
       </Link>
 
@@ -73,18 +95,18 @@ export function ProductCard({ product }: ProductCardProps) {
         <div className="flex items-center gap-1">
           <div className="flex text-gold">
             {[...Array(5)].map((_, i) => (
-              <Star key={i} className={`h-3 w-3 ${i < Math.floor(product.rating) ? 'fill-current' : ''}`} />
+              <Star key={i} className={`h-3 w-3 ${i < Math.floor(product.rating || 0) ? 'fill-current' : ''}`} />
             ))}
           </div>
-          <span className="text-xs text-charcoal/60">({product.reviews})</span>
+          <span className="text-xs text-charcoal/60">({product.reviews || 0})</span>
         </div>
         
-        <Link to={`/product/${product.id}`}>
+        <Link href={`/product/${productId}`}>
           <h3 className="font-serif text-lg font-medium text-charcoal hover:text-sage transition-colors">{product.name}</h3>
         </Link>
         
         <div className="flex items-center gap-2">
-          <span className="font-sans text-sm font-medium">₹{product.price.toLocaleString('en-IN')}</span>
+          <span className={`font-sans text-sm font-medium ${product.isSoldOut ? 'text-charcoal/40' : 'text-charcoal'}`}>₹{product.price.toLocaleString('en-IN')}</span>
           {product.originalPrice && (
             <span className="font-sans text-sm text-charcoal/50 line-through">₹{product.originalPrice.toLocaleString('en-IN')}</span>
           )}

@@ -1,11 +1,34 @@
-import { useState } from "react";
+"use client";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { ReviewCard } from "../ui/ReviewCard";
-import { reviews } from "../../lib/mockData";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ReviewCard } from "@/src/components/ui/ReviewCard";
+import { reviews as dummyReviews } from "@/src/lib/mockData";
+import { ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 
 export function Reviews() {
+  const [dbTestimonials, setDbTestimonials] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [currentIndex, setCurrentIndex] = useState(0);
+
+  useEffect(() => {
+    const fetchTestimonials = async () => {
+      try {
+        const res = await fetch('/api/testimonials');
+        const data = await res.json();
+        if (data.success && data.data.length > 0) {
+          setDbTestimonials(data.data.filter((t: any) => t.isActive));
+        }
+      } catch (error) {
+        console.error('Failed to fetch testimonials:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchTestimonials();
+  }, []);
+
+  // Use DB testimonials if available (including seeded ones), otherwise fallback to hardcoded
+  const reviews = dbTestimonials.length > 0 ? dbTestimonials : dummyReviews;
 
   const next = () => {
     setCurrentIndex((prev) => (prev + 1) % reviews.length);
@@ -14,6 +37,10 @@ export function Reviews() {
   const prev = () => {
     setCurrentIndex((prev) => (prev - 1 + reviews.length) % reviews.length);
   };
+
+  if (loading && dbTestimonials.length === 0) {
+    return null;
+  }
 
   return (
     <section className="py-24 bg-cream overflow-hidden">
@@ -31,16 +58,32 @@ export function Reviews() {
         </motion.div>
 
         <div className="relative max-w-4xl mx-auto">
-          <div className="overflow-hidden relative">
+          <div className="overflow-hidden relative pb-4">
             <motion.div 
               className="flex transition-transform duration-500 ease-in-out"
               style={{ transform: `translateX(-${currentIndex * 100}%)` }}
             >
-              {reviews.map((review) => (
-                <div key={review.id} className="w-full flex-shrink-0 px-4">
-                  <ReviewCard review={review} featured={true} />
-                </div>
-              ))}
+              {reviews.map((review: any, idx: number) => {
+                // Determine if this is a DB review or a Mock review
+                const isDbReview = !!review._id;
+                
+                // Map fields correctly for ReviewCard
+                const cardData = isDbReview ? {
+                  id: review._id,
+                  name: review.name,
+                  quote: review.content,
+                  location: review.role || "Verified Buyer",
+                  rating: review.rating || 5,
+                  avatar: review.image || "",
+                  product: "Featured Experience"
+                } : review;
+
+                return (
+                  <div key={review._id || review.id || idx} className="w-full flex-shrink-0 px-4">
+                    <ReviewCard review={cardData} featured={true} />
+                  </div>
+                );
+              })}
             </motion.div>
           </div>
           

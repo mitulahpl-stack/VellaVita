@@ -1,6 +1,7 @@
+"use client";
 import { motion } from "framer-motion";
-import { CategoryCard } from "../ui/CategoryCard";
-import { categories } from "../../lib/mockData";
+import { CategoryCard } from "@/src/components/ui/CategoryCard";
+import { categories } from "@/src/lib/mockData";
 
 export function Categories() {
   return (

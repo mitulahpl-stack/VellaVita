@@ -1,6 +1,7 @@
+"use client";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown } from "lucide-react";
-import { Button } from "../ui/Button";
+import { Button } from "@/src/components/ui/Button";
 
 export function Hero() {
   const { scrollY } = useScroll();
@@ -57,7 +58,7 @@ export function Hero() {
         <motion.div style={{ y }} className="absolute inset-0 h-[120%] -top-[10%]">
           <img 
             src="https://images.unsplash.com/photo-1594035910387-fea47794261f?w=1600&q=80" 
-            alt="Vellavita Luxury Perfumes" 
+            alt="ZYOVEL Perfumes Luxury Perfumes" 
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-charcoal/10 mix-blend-multiply" />
